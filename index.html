@@ -1,0 +1,1473 @@
+<!doctype html> <html lang="uz" class="h-full">  <head> <meta charset="UTF-8"> <meta name="viewport" content="width=ширина устройства, начальный масштаб=1.0"> <title> Магазин гаджетов виртуальной / дополненной реальности</title> <script src="https://cdn.tailwindcss.com/3.4.17 "></script> <script src="/_sdk/element_sdk.js"></script> <script src="/_sdk/data_sdk.js"></script> <ссылка href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&amp;family=Rajdhani:wght@300;400;500;600;700&amp;display=swap " rel="таблица стилей"> <style> * { семейство шрифтов: 'Rajdhani', без засечек; } .font-orbitron { семейство шрифтов: 'Orbitron', моноширинный; } @ключевые кадры плавают { 0%, 100% { преобразование: перевод (0px) с поворотом (0deg); } 50% { преобразование: перевод (-20px) с поворотом (180deg); } } @ключевые кадры пульсируют-светятся { 0%, 100% { вставка -тень: 0 0 20px rgba(0, 255, 255, 0.3); } 50% { рамка-тень: 0 0 40px rgba(0, 255, 255, 0.6), 0 0 60px rgba(138, 43, 226, 0.4); } } @ градиент ключевых кадров-сдвиг { 0% { положение фона: 0% 50%; } 50% { положение фона: 100% 50%; }  100% { background-position: 0% 50%; } } @строка сканирования ключевых кадров { 0% { transform: translateY(-100%); } 100% { transform: translateY(100%); } } @текст ключевых кадров-мерцание { 0%, 100% { непрозрачность: 1; } 50% { непрозрачность: 0.8; } } .animate-float { анимация: бесконечный ввод-вывод float 6s; } .animate-pulse-glow { анимация: бесконечный ввод-вывод pulse-glow 2s; } . анимировать-градиент { размер фона: 200% 200%; анимация: градиент-смещение 8 секунд до бесконечности; } .кибер-сетка { фоновое изображение: линейно-градиентное (rgba(0, 255, 255, 0.03) 1px, прозрачное 1px), линейно-градиентное (90deg, rgba(0, 255, 255, 0.03) 1px, прозрачное 1px); размер фона: 50px 50px; } .стеклянная карточка { фон: rgba(15, 23, 42, 0.8); фон-фильтр: размытие (20 пикселей); граница: сплошная 1 пиксель rgba(0, 255, 255, 0.2); } . neon-border { граница: сплошная прозрачная 2 пикселя;  фон: линейно-градиентный (#0a0a1a, #0a0a1a) padding-box, линейно-градиентный (135deg, #00ffff, #8a2be2) border-box; } .карточка продукта: наведите курсор .изображение продукта { преобразование: масштаб (1.1), поворот (15deg); } .scan-effect::before { content: "; позиция: абсолютная; вверху: 0; слева: 0; справа: 0; высота: 2 пикселя; фон: линейно-градиентный (90deg, прозрачный, # 00ffff, прозрачный); анимация: scan-line 2s linear infinite; } .эффект голограммы { фон: линейно-градиентный (135deg, rgba(0, 255, 255, 0.1) 0%, rgba(138, 43, 226, 0.1) 50%, rgba(0, 255, 255, 0.1) 100%); } ввод: фокус, выбор: фокус, текстовая область: фокус { контур: отсутствует; поле-тень: 0 0 0 2px rgba(0, 255, 255, 0.5); } . полоса прокрутки-cyber::-webkit-полоса прокрутки { ширина: 6 пикселей; } . полоса прокрутки-cyber::-webkit-полоса прокрутки-дорожка { фон: #0a0a1a; }  .полоса прокрутки-cyber::-webkit-полоса прокрутки-thumb { фон: линейно-градиентный (снизу, #00ffff, #8a2be2); граница-радиус: 3px; } .рейтинг-звезда { цвет: #00ffff; текст-тень: 0 0 10px rgba(0, 255, 255, 0.5); } . значок-трендовый { фон: линейно-градиентный (135deg, #ff6b6b, #ee5a24); } .значок-бестселлер { фон: линейно-градиентный (135deg, #00ffff, #0099ff); } .значок-новый { фон: линейно-градиентный (135deg, #8a2be2, #da22ff); } .вкладка-активная { фон: линейно-градиентный (135deg, rgba(0, 255, 255, 0.2), rgba(138, 43, 226, 0.2)); нижняя граница: сплошная 2px #00ffff; } .сравнить-выделить { фон: rgba(0, 255, 255, 0.1); } . чат-бот-контейнер { фон: линейно-градиентный (180 градусов, #0a0a1a 0%, #1a1a2e 100%); } .сообщение-пользователь { фон: линейно-градиентный (135 градусов, #00ffff, #0099ff); } .сообщение-бот {  фон: rgba(138, 43, 226, 0.3); граница: сплошная rgba размером 1 пиксель(138, 43, 226, 0.5); } . ar-предварительный просмотр-контейнер { фон: радиальный градиент (эллипс в центре, rgba(0, 255, 255, 0.1) 0%, прозрачный на 70%); } .ценник { фон: линейно-градиентный (135 градусов, #00ff88, #00ffff);  -webkit-background-clip: text;  -webkit-цвет заливки текста: прозрачный; фон-клип: текст; } .значок скидки { фон: линейно-градиентный (135 градусов, #ff416c, #ff4b2b); } </style> <style>body { размер рамки: border-box; }</style> </head> <body class="h-full bg-[#0a0a1a] текст-серый-100 переполнений-автоматическая полоса прокрутки-cyber"> <div id="app" class="h-full w-full cyber -сетка"><!-- Навигация -> <nav id="navbar" class="фиксированный верхний-0 левый-0 правый-0 z-50 граница стеклянной карты-граница b-голубой-500/20"> <div class="max-w-7xl mx-auto px-4 py-3"> <div class="элементы flex-выравнивание по центру-между"> <div class="элементы flex-пространство по центру-x-3">  <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-cyan-400 to-purple-600 flex items-выравнивание по центру-анимация по центру-импульсное свечение"> <svg class="w-6 h-6 text-white" fill="currentColor" viewbox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5 с-1.73-4.39-6-7.5-11-7. 5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3- 3z" /> </svg> </div><span id="store-name" class="шрифт-текст orbitron-шрифтxl-жирный bg-градиент-к-r от-cyan-400 до-purple-500 bg-текст для клипа-прозрачный"> ГАДЖЕТЫ виртуальной РЕАЛЬНОСТИ/ AR</span> </div><!-- Панель поиска --> <div class="скрытый md: flex flex-1 max-w-xl mx-8"> <div class="относительный w-полный"><тип ввода ="текст" id="поиск-ввод" placeholder="Qidirish's: VR ko'zoynak, AR qurilma..." class="w-полный px-4 py-2 pl-10 bg-шифер-900/50 граница-голубой-500/30 округленный-lg text-sm фокус: граница-голубой-400 переход- все">  <svg class="абсолютный левый-3, верхний-2.5 w-5 h-5 text-cyan-400" fill="none" stroke="currentColor" viewbox="0 0 24 24"><контур stroke-linecap="круглый" stroke-linejoin="круглый" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /> </svg> </div> </div><!-- Навигационные действия --> <div class="гибкие элементы-центральное пространство-x-4"><button onclick="showCompare()" class="относительный текст p-2-голубой-400 наведите курсор:текст-голубой-300 переходных цветов"> <svg class="w-6 h-6" fill="нет" stroke="currentColor" viewbox="0 0 24 24"><контур stroke-linecap="круглый" stroke-linejoin="круглая" stroke-width="2" d = "M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" /> </ svg><span id="compare-count" class="абсолютный -верхний-1 -правый-1 ш-5 в-5 бг-фиолетовый-600 округленных-полный текст-элементы xs flex-выравнивание по центру-по центру">0</span> </button> <button onclick="showWishlist()" class="относительный текст p-2-голубой-400 наведите курсор: текст-голубой-300 цветов перехода">  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><контур stroke-linecap="круглый" stroke-linejoin="круглый" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l- 1.318-1.318a4.5 4.5 0 00-6.364 0z" /> </svg><span id="список желаний-count" class="абсолютный -верхний-1 -правый-1 w-5 h-5 bg-розовый-600 округленных-полный текст-элементы xs flex-выравнивание по центру-center">0</span> </button> <button onclick="showCart()" class="относительный текст p-2-голубой-400 наведите курсор: текст-голубой-300 цветов перехода"> <svg class="w-6 h-6" fill="нет" stroke="currentColor" viewbox="0 0 24 24"><контур stroke-linecap="круглый" stroke-linejoin="круглый" stroke-width="2" d="М3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000- 4zm-8 2a2 2 0 11-4 0 2 2 2 0 014 0z" /> </svg><span id="cart-count" class="absolute -top-1 -right-1 w-5 h-5 bg-градиент-r от-cyan-500 до-purple-600 округленных-полный текст-элементы xs flex-выравнивание по центру-center">0</span> </button> </div> </div> </div> </nav><!-- Раздел героя --> <идентификатор раздела="раздел героя" class="относительное переполнение pt-20 pb-16-скрыто">  <div class="абсолютная вставка-0 bg-градиент от-фиолетового-900/20 через-прозрачный к-голубому-900/20"></div> <div class="абсолютный верх-1/4 слева-1/4 w-96 h-96 bg-голубой-500/10 округленный-полное размытие-3xl"></div> <div class="абсолютный низ-1/4 справа-1/4 w -96 h-96 bg-фиолетовый-округление 500/10-полное размытие-3xl"></div> <div class="относительный макс-w-7xl mx-auto px-4 py-16"> <div class="сетка lg: сетка-cols-2 зазора-12 элементов-по центру"> <div class="пробел-y-8"> <div class="элементы inline-flex-center px-4 py-2 округления-full bg-градиент-r от-cyan-500/20 до- фиолетовый-500/20 бордюр border-cyan-500/30"><span class="анимировать-пульс w-2 h-2 bg-cyan-400 округленный-полный mr-2"> <span class="текст-sm text-cyan-300">🚀 Янги коллекция келди! </div> <h1 id="hero-title" class="шрифт-орбитронный текст-4xl md:шрифт текста-6xl-черный, ведущий-плотный"><span class="bg-градиент-r от-cyan-400 через-purple-400 к-pink-400 bg-клип-текстовый текст-прозрачный анимированный градиент">Келаджак Технологияси <br><span class="text-white">Бугун Сизда!</span></h1>  <p id="hero-subtitle" class="text-lg md:text-xl text-gray-400 max-w-lg">Откройте для себя самые современные устройства виртуальной и дополненной реальности. Виртуальный реалик дуньосига кадам койинг ва аджойиб таджрибаларни его создание.</p> <div class="flex flex-wrap gap-4"><button onclick="scrollToProducts()" class="group px-8 py-4 bg-градиент-r от-cyan-500 до-purple-600 округленный-шрифт lg-полукруглый текст-наведение lg:тень-наведение lg: переход shadow-cyan-500/30-все преобразования наведение: масштаб-105"> <span class="элементы flex-center"> Махсулотларни Ко'риш <класс svg ="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewbox="0 0 24 24"><контур stroke-linecap="круглый" stroke-linejoin="круглый" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" /> </svg></span> </button> <кнопка onclick="showARDemo()" class=" px-8 py-4 border-2 border-cyan-500 rounded-шрифт lg-полужирный текст-текст lg-cyan-400 наведите курсор мыши: bg-cyan-500/10 transition-all"> 🥽 AR Demo </кнопка> </div> <div class="элементы flex-пробел по центру-x-8 pt-4"> <div class="text-center"> <div class="шрифт-текст orbitron-шрифт 3xl-жирный текст-cyan-400"> 500+ </div>  <div class="text-sm text-gray-500"> Махсулотлар </div> </div> <div class="text-center"> <div class="шрифт-orbitron text-шрифт 3xl-жирный текст-фиолетовый-400"> 50K+ </div> <div class="text-sm text-gray-500"> Ксаридорлар </div> </div> <div class="text-center"> <div class="шрифт- orbitron text-шрифт 3xl-жирный текст-розовый-400"> 24/7 </div> <div class="text-sm text-gray-500"> Qo'llab-quvvatlash </div> </div> </div> </div> <div class="относительный"> <div class="относительный w-полный h-96 элементов flex-выравнивание по центру-center"> <div class="абсолютная вставка-0 bg-градиент-r от-cyan-500/20 to-фиолетовый-500/20 округленный-размытие 3xl-2xl"></div> <div class="относительная анимация с плавающей точкой">  <svg class="w-64 h-64 text-cyan-400" viewbox="0 0 100 100" fill="нет"><эллипс cx="50" cy="50" rx="45" ry="25" stroke="currentColor" stroke-width="2" fill="rgba(0,255,255,0.1)" /> <ellipse cx="30" cy="50" rx="12" ry="12" stroke="currentColor" ширина штриха="2" заливка="rgba(138,43,226,0.2)" /> <ellipse cx="70" cy="50" rx="12" ry="12" ширина штриха="currentColor" ширина штриха ="2" заливка="rgba(138,43,226,0.2) " /> <circle cx="30" cy="50" r="6" fill="currentColor" opacity="0,5" /> <circle cx="70" cy="50" r="6" fill="currentColor" opacity="0,5" /> <path d="M5 50 Q 50 70 95 50" stroke="currentColor" stroke-width="2" fill="нет" /> <path d="M5 50 Q 50 30 95 50" stroke=" currentColor" stroke-width="2" fill="none" /> </svg> </div> <div class="absolute -bottom-4 left-1/2 transform -translate-x-1/2 w-48 h-4 bg-голубой-500/20 округленный-полное размытие-xl"></div> </div> </div> </div> </section><!-- Категории -->  <section class="py-12 bg-gradient-to-b from-transparent to-slate-900/50">  <div class="max-w-7xl mx-auto px-4">      <div class="flex flex-wrap justify-center gap-4"><button onclick="filterCategory('all')" class="category-btn px-6 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-purple-600 font-semibold transition-all hover:scale-105" data-category="all"> Barchasi </button> <button onclick="filterCategory('vr-headset')" class="category-btn px-6 py-3 rounded-xl glass-card border border-cyan-500/30 font-semibold transition-all hover:scale-105 hover:border-cyan-400" data-category="vr-headset"> 🥽 VR Kaskadlar </button> <button onclick="filterCategory('ar-glasses')" class="category-btn px-6 py-3 rounded-xl glass-card border border-cyan-500/30 font-semibold transition-all hover:scale-105 hover:border-cyan-400" data-category="ar-glasses"> 👓 AR Ko'zoynaklar </button> <button onclick="filterCategory('controllers')" class="category-btn px-6 py-3 rounded-xl glass-card border border-cyan-500/30 font-semibold transition-all hover:scale-105 hover:border-cyan-400" data-category="controllers"> 🎮 Kontrollerlar </button> <button onclick="filterCategory('accessories')" class="category-btn px-6 py-3 rounded-xl glass-card border border-cyan-500/30 font-semibold transition-all hover:scale-105 hover:border-cyan-400" data-category="accessories"> 🔌 Aksessuarlar </button>
+     </div>
+    </div>
+   </section><!-- Products Grid -->
+   <section id="products-section" class="py-16">
+    <div class="max-w-7xl mx-auto px-4">
+     <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-12 gap-4">
+      <div>
+       <h2 class="font-orbitron text-3xl font-bold text-white">Mahsulotlar</h2>
+       <p class="text-gray-400 mt-2">Eng so'nggi VR/AR texnologiyalari</p>
+      </div>
+      <div class="flex items-center space-x-4"><select id="sort-select" onchange="sortProducts()" class="px-4 py-2 bg-slate-900 border border-cyan-500/30 rounded-lg text-sm"> <option value="popular">Mashhurlik bo'yicha</option> <option value="price-low">Narx: Past → Yuqori</option> <option value="price-high">Narx: Yuqori → Past</option> <option value="rating">Reyting bo'yicha</option> <option value="newest">Eng yangi</option> </select>
+      </div>
+     </div>
+     <div id="products-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"><!-- Products will be rendered here -->
+     </div>
+    </div>
+   </section><!-- Features Section -->
+   <section class="py-16 bg-gradient-to-b from-slate-900/50 to-transparent">
+    <div class="max-w-7xl mx-auto px-4">
+     <div class="text-center mb-12">
+      <h2 class="font-orbitron text-3xl font-bold text-white mb-4">Nima uchun bizni tanlashadi?</h2>
+      <p class="text-gray-400">Eng yaxshi xizmat va sifatli mahsulotlar</p>
+     </div>
+     <div class="grid md:grid-cols-4 gap-6">
+      <div class="glass-card rounded-2xl p-6 text-center hover:border-cyan-400 transition-all group">
+       <div class="w-16 h-16 mx-auto mb-4 rounded-xl bg-gradient-to-br from-cyan-500/20 to-purple-500/20 flex items-center justify-center group-hover:scale-110 transition-transform">
+        <svg class="w-8 h-8 text-cyan-400" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+        </svg>
+       </div>
+       <h3 class="font-semibold text-lg mb-2">Original Mahsulotlar</h3>
+       <p class="text-gray-400 text-sm">100% kafolatlangan asl mahsulotlar</p>
+      </div>
+      <div class="glass-card rounded-2xl p-6 text-center hover:border-cyan-400 transition-all group">
+       <div class="w-16 h-16 mx-auto mb-4 rounded-xl bg-gradient-to-br from-cyan-500/20 to-purple-500/20 flex items-center justify-center group-hover:scale-110 transition-transform">
+        <svg class="w-8 h-8 text-cyan-400" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+        </svg>
+       </div>
+       <h3 class="font-semibold text-lg mb-2">Tez Yetkazib Berish</h3>
+       <p class="text-gray-400 text-sm">1-3 kun ichida butun O'zbekiston bo'ylab</p>
+      </div>
+      <div class="glass-card rounded-2xl p-6 text-center hover:border-cyan-400 transition-all group">
+       <div class="w-16 h-16 mx-auto mb-4 rounded-xl bg-gradient-to-br from-cyan-500/20 to-purple-500/20 flex items-center justify-center group-hover:scale-110 transition-transform">
+        <svg class="w-8 h-8 text-cyan-400" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+        </svg>
+       </div>
+       <h3 class="font-semibold text-lg mb-2">2 Yillik Kafolat</h3>
+       <p class="text-gray-400 text-sm">Barcha mahsulotlarga rasmiy kafolat</p>
+      </div>
+      <div class="glass-card rounded-2xl p-6 text-center hover:border-cyan-400 transition-all group">
+       <div class="w-16 h-16 mx-auto mb-4 rounded-xl bg-gradient-to-br from-cyan-500/20 to-purple-500/20 flex items-center justify-center group-hover:scale-110 transition-transform">
+        <svg class="w-8 h-8 text-cyan-400" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z" />
+        </svg>
+       </div>
+       <h3 class="font-semibold text-lg mb-2">24/7 Qo'llab-quvvatlash</h3>
+       <p class="text-gray-400 text-sm">Doimo aloqadamiz</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- Product Modal -->
+   <div id="product-modal" class="fixed inset-0 z-50 hidden">
+    <div class="absolute inset-0 bg-black/80 backdrop-blur-sm" onclick="closeProductModal()"></div>
+    <div class="relative h-full overflow-y-auto p-4 md:p-8">
+     <div class="max-w-5xl mx-auto">
+      <div class="glass-card rounded-3xl p-6 md:p-8 relative"><button onclick="closeProductModal()" class="absolute top-4 right-4 p-2 text-gray-400 hover:text-white transition-colors">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg></button>
+       <div id="modal-content"><!-- Product details will be rendered here -->
+       </div>
+      </div>
+     </div>
+    </div>
+   </div><!-- Cart Sidebar -->
+   <div id="cart-sidebar" class="fixed inset-y-0 right-0 z-50 w-full md:w-96 transform translate-x-full transition-transform duration-300">
+    <div class="absolute inset-0 bg-black/50 md:hidden" onclick="closeCart()"></div>
+    <div class="absolute right-0 h-full w-full md:w-96 glass-card border-l border-cyan-500/20 flex flex-col">
+     <div class="p-6 border-b border-cyan-500/20">
+      <div class="flex items-center justify-between">
+       <h3 class="font-orbitron text-xl font-bold">Savatcha</h3><button onclick="closeCart()" class="p-2 text-gray-400 hover:text-white">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg></button>
+      </div>
+     </div>
+     <div id="cart-items" class="flex-1 overflow-y-auto p-4 space-y-4 scrollbar-cyber"><!-- Cart items will be rendered here -->
+     </div>
+     <div class="p-6 border-t border-cyan-500/20 space-y-4">
+      <div class="flex justify-between text-lg"><span class="text-gray-400">Jami:</span> <span id="cart-total" class="font-orbitron font-bold text-cyan-400">0 so'm</span>
+      </div><button onclick="checkout()" class="w-full py-4 bg-gradient-to-r from-cyan-500 to-purple-600 rounded-xl font-semibold text-lg hover:shadow-lg hover:shadow-cyan-500/30 transition-all"> Buyurtma berish </button>
+     </div>
+    </div>
+   </div><!-- Compare Modal -->
+   <div id="compare-modal" class="fixed inset-0 z-50 hidden">
+    <div class="absolute inset-0 bg-black/80 backdrop-blur-sm" onclick="closeCompare()"></div>
+    <div class="relative h-full overflow-y-auto p-4 md:p-8">
+     <div class="max-w-6xl mx-auto">
+      <div class="glass-card rounded-3xl p-6 md:p-8 relative">
+       <div class="flex items-center justify-between mb-6">
+        <h3 class="font-orbitron text-2xl font-bold">Mahsulotlarni Solishtirish</h3><button onclick="closeCompare()" class="p-2 text-gray-400 hover:text-white">
+         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+         </svg></button>
+       </div>
+       <div id="compare-content" class="overflow-x-auto"><!-- Compare table will be rendered here -->
+       </div>
+      </div>
+     </div>
+    </div>
+   </div><!-- Analytics Modal -->
+   <div id="analytics-modal" class="fixed inset-0 z-50 hidden">
+    <div class="absolute inset-0 bg-black/80 backdrop-blur-sm" onclick="closeAnalytics()"></div>
+    <div class="relative h-full overflow-y-auto p-4 md:p-8">
+     <div class="max-w-4xl mx-auto">
+      <div class="glass-card rounded-3xl p-6 md:p-8 relative">
+       <div class="flex items-center justify-between mb-6">
+        <h3 class="font-orbitron text-2xl font-bold">Sizning Statistika 📊</h3><button onclick="closeAnalytics()" class="p-2 text-gray-400 hover:text-white">
+         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+         </svg></button>
+       </div>
+       <div id="analytics-content" class="grid md:grid-cols-2 gap-6"><!-- Analytics will be rendered here -->
+       </div>
+      </div>
+     </div>
+    </div>
+   </div><!-- Personalized Recommendations -->
+   <div id="recommendations-modal" class="fixed inset-0 z-50 hidden">
+    <div class="absolute inset-0 bg-black/80 backdrop-blur-sm" onclick="closeRecommendations()"></div>
+    <div class="relative h-full overflow-y-auto p-4 md:p-8">
+     <div class="max-w-6xl mx-auto">
+      <div class="glass-card rounded-3xl p-6 md:p-8 relative">
+       <div class="flex items-center justify-between mb-6">
+        <h3 class="font-orbitron text-2xl font-bold">🎯 Sizga Tavsiya Etilgan Mahsulotlar</h3><button onclick="closeRecommendations()" class="p-2 text-gray-400 hover:text-white">
+         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+         </svg></button>
+       </div>
+       <div id="recommendations-content" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"><!-- Recommendations will be rendered here -->
+       </div>
+      </div>
+     </div>
+    </div>
+   </div><!-- Chatbot -->
+   <div id="chatbot" class="fixed bottom-4 right-4 z-40">
+    <div id="chat-window" class="hidden mb-4 w-80 md:w-96 chatbot-container rounded-2xl shadow-2xl border border-cyan-500/30 overflow-hidden">
+     <div class="p-4 bg-gradient-to-r from-cyan-600 to-purple-600">
+      <div class="flex items-center justify-between">
+       <div class="flex items-center space-x-3">
+        <div class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center">
+         <svg class="w-6 h-6 text-white" fill="currentColor" viewbox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
+         </svg>
+        </div>
+        <div>
+         <div class="font-semibold text-white">
+          VR Assistant
+         </div>
+         <div class="text-xs text-white/70">
+          Online • Yordam uchun tayyormiz
+         </div>
+        </div>
+       </div><button onclick="toggleChat()" class="p-1 text-white/70 hover:text-white">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+        </svg></button>
+      </div>
+     </div>
+     <div id="chat-messages" class="h-80 overflow-y-auto p-4 space-y-4 scrollbar-cyber">
+      <div class="flex justify-start">
+       <div class="message-bot rounded-2xl rounded-bl-none px-4 py-3 max-w-[80%]">
+        <p class="text-sm">Salom! 👋 Men VR/AR yordamchingizman. Sizga qanday yordam bera olaman?</p>
+       </div>
+      </div>
+     </div>
+     <div class="p-4 border-t border-cyan-500/20">
+      <div class="flex space-x-2"><input type="text" id="chat-input" placeholder="Xabar yozing..." class="flex-1 px-4 py-2 bg-slate-800 border border-cyan-500/30 rounded-xl text-sm focus:border-cyan-400" onkeypress="if(event.key === 'Enter') sendMessage()"> <button onclick="sendMessage()" class="p-2 bg-gradient-to-r from-cyan-500 to-purple-600 rounded-xl hover:opacity-90 transition-opacity">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+        </svg></button>
+      </div>
+      <div class="flex flex-wrap gap-2 mt-3"><button onclick="quickMessage('VR kaskad tavsiya bering')" class="px-3 py-1 text-xs bg-slate-800 border border-cyan-500/30 rounded-full hover:border-cyan-400 transition-colors"> VR tavsiya </button> <button onclick="quickMessage('Yetkazib berish qanday?')" class="px-3 py-1 text-xs bg-slate-800 border border-cyan-500/30 rounded-full hover:border-cyan-400 transition-colors"> Yetkazib berish </button> <button onclick="quickMessage('Kafolat haqida')" class="px-3 py-1 text-xs bg-slate-800 border border-cyan-500/30 rounded-full hover:border-cyan-400 transition-colors"> Kafolat </button>
+      </div>
+     </div>
+    </div><button onclick="toggleChat()" class="w-14 h-14 bg-gradient-to-r from-cyan-500 to-purple-600 rounded-full shadow-lg hover:shadow-cyan-500/30 transition-all flex items-center justify-center animate-pulse-glow">
+     <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+     </svg></button>
+   </div><!-- Toast Notification -->
+   <div id="toast" class="fixed bottom-20 left-1/2 transform -translate-x-1/2 z-50 hidden">
+    <div class="glass-card px-6 py-3 rounded-xl border border-cyan-500/50 flex items-center space-x-3">
+     <svg class="w-5 h-5 text-cyan-400" fill="currentColor" viewbox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
+     </svg><span id="toast-message" class="text-sm"></span>
+    </div>
+   </div><!-- Footer -->
+   <footer class="bg-slate-900/80 border-t border-cyan-500/20 py-12">
+    <div class="max-w-7xl mx-auto px-4">
+     <div class="grid md:grid-cols-4 gap-8">
+      <div>
+       <div class="flex items-center space-x-3 mb-4">
+        <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-cyan-400 to-purple-600 flex items-center justify-center">
+         <svg class="w-6 h-6 text-white" fill="currentColor" viewbox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5z" />
+         </svg>
+        </div><span class="font-orbitron font-bold">VR/AR GADGETS</span>
+       </div>
+       <p class="text-gray-400 text-sm">O'zbekistonning eng katta VR va AR gadjetlar do'koni.</p>
+      </div>
+      <div>
+       <h4 class="font-semibold mb-4 text-cyan-400">Kategoriyalar</h4>
+       <ul class="space-y-2 text-sm text-gray-400">
+        <li><a href="#" class="hover:text-cyan-400 transition-colors">VR Kaskadlar</a></li>
+        <li><a href="#" class="hover:text-cyan-400 transition-colors">AR Ko'zoynaklar</a></li>
+        <li><a href="#" class="hover:text-cyan-400 transition-colors">Kontrollerlar</a></li>
+        <li><a href="#" class="hover:text-cyan-400 transition-colors">Aksessuarlar</a></li>
+       </ul>
+      </div>
+      <div>
+       <h4 class="font-semibold mb-4 text-cyan-400">Yordam</h4>
+       <ul class="space-y-2 text-sm text-gray-400">
+        <li><a href="#" class="hover:text-cyan-400 transition-colors">Yetkazib berish</a></li>
+        <li><a href="#" class="hover:text-cyan-400 transition-colors">Qaytarish</a></li>
+        <li><a href="#" class="hover:text-cyan-400 transition-colors">Kafolat</a></li>
+        <li><a href="#" class="hover:text-cyan-400 transition-colors">FAQ</a></li>
+       </ul>
+      </div>
+      <div>
+       <h4 class="font-semibold mb-4 text-cyan-400">Aloqa</h4>
+       <ul class="space-y-2 text-sm text-gray-400">
+        <li>📞 +998 90 123 45 67</li>
+        <li>📧 info@vr-gadgets.uz</li>
+        <li>📍 Toshkent, Yunusobod tumani</li>
+       </ul>
+       <div class="flex space-x-4 mt-4"><a href="#" class="text-gray-400 hover:text-cyan-400 transition-colors">
+         <svg class="w-6 h-6" fill="currentColor" viewbox="0 0 24 24">
+          <path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z" />
+         </svg></a> <a href="#" class="text-gray-400 hover:text-cyan-400 transition-colors">
+         <svg class="w-6 h-6" fill="currentColor" viewbox="0 0 24 24">
+          <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+         </svg></a> <a href="#" class="text-gray-400 hover:text-cyan-400 transition-colors">
+         <svg class="w-6 h-6" fill="currentColor" viewbox="0 0 24 24">
+          <path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z" />
+         </svg></a>
+       </div>
+      </div>
+     </div>
+     <div class="border-t border-cyan-500/20 mt-8 pt-8 text-center text-gray-500 text-sm">
+      <p>© 2024 VR/AR Gadgets. Barcha huquqlar himoyalangan.</p>
+     </div>
+    </div>
+   </footer>
+  </div>
+  <script>
+        // Default configuration
+        const defaultConfig = {
+            store_name: 'VR/AR GADGETS',
+            hero_title: 'Kelajak Texnologiyasi',
+            hero_subtitle: 'Eng ilg\'or VR va AR gadjetlarini kashf eting. Virtual reallik dunyosiga qadam qo\'ying.',
+            support_phone: '+998 90 123 45 67',
+            support_email: 'info@vr-gadgets.uz',
+            background_color: '#0a0a1a',
+            surface_color: '#0f172a',
+            text_color: '#f1f5f9',
+            primary_color: '#00ffff',
+            secondary_color: '#8a2be2'
+        };
+        
+        // User preferences and analytics
+        const userPreferences = {
+            totalVisits: 0,
+            lastVisit: null,
+            viewedCategories: [],
+            viewedProducts: [],
+            totalSpent: 0,
+            favoriteCategory: null
+        };
+
+        // Products data
+        const products = [
+            {
+                id: 'meta-quest-3',
+                name: 'Meta Quest 3',
+                category: 'vr-headset',
+                brand: 'Meta',
+                price: 4990000,
+                originalPrice: 5490000,
+                rating: 4.9,
+                reviews: 2847,
+                badge: 'bestseller',
+                image: '🥽',
+                description: 'Eng so\'nggi avlod VR kaskasi. Mixed Reality texnologiyasi bilan jihozlangan.',
+                features: ['Pancake linzalar', '4K+ displey', '120Hz refresh rate', 'Inside-out tracking'],
+                specs: {
+                    'Displey': '2064 x 2208 piksel (har bir ko\'z)',
+                    'Refresh Rate': '72Hz, 80Hz, 90Hz, 120Hz',
+                    'Protsessor': 'Snapdragon XR2 Gen 2',
+                    'Xotira': '128GB / 512GB',
+                    'Batareya': '2-3 soat',
+                    'Og\'irligi': '515g',
+                    'Tracking': '6DoF Inside-out',
+                    'Audio': 'O\'rnatilgan 3D spatial audio'
+                },
+                benefits: ['Simsiz VR tajribasi', 'Mixed Reality qo\'llab-quvvatlash', 'Keng o\'yin kutubxonasi'],
+                inStock: true,
+                colors: ['Oq', 'Qora']
+            },
+            {
+                id: 'apple-vision-pro',
+                name: 'Apple Vision Pro',
+                category: 'ar-glasses',
+                brand: 'Apple',
+                price: 35990000,
+                originalPrice: null,
+                rating: 4.8,
+                reviews: 1256,
+                badge: 'new',
+                image: '👓',
+                description: 'Apple\'ning inqilobiy spatial computing qurilmasi.',
+                features: ['Micro-OLED displeylar', 'M2 + R1 chiplar', 'Passthrough camera', 'Eye tracking'],
+                specs: {
+                    'Displey': '23 million piksel Micro-OLED',
+                    'Protsessor': 'Apple M2 + R1',
+                    'Xotira': '256GB / 512GB / 1TB',
+                    'Batareya': '2 soat (tashqi akkumulyator)',
+                    'Og\'irligi': '600-650g',
+                    'Tracking': 'Ko\'z va qo\'l harakati',
+                    'Audio': 'Spatial Audio pods'
+                },
+                benefits: ['Eng yuqori sifatli MR tajribasi', 'Apple ekotizimiga integratsiya', 'Professional ilovalar'],
+                inStock: true,
+                colors: ['Space Silver']
+            },
+            {
+                id: 'pico-4',
+                name: 'PICO 4',
+                category: 'vr-headset',
+                brand: 'PICO',
+                price: 2990000,
+                originalPrice: 3490000,
+                rating: 4.6,
+                reviews: 1843,
+                badge: 'trending',
+                image: '🥽',
+                description: 'Qulay narxda premium VR tajribasi.',
+                features: ['Pancake linzalar', '4K+ displey', '90Hz refresh rate', 'Yengil dizayn'],
+                specs: {
+                    'Displey': '2160 x 2160 piksel',
+                    'Refresh Rate': '72Hz, 90Hz',
+                    'Protsessor': 'Snapdragon XR2',
+                    'Xotira': '128GB / 256GB',
+                    'Batareya': '2-3 soat',
+                    'Og\'irligi': '295g',
+                    'Tracking': '6DoF Inside-out'
+                },
+                benefits: ['Arzon narx', 'Yengil va qulay', 'Keng platforma qo\'llab-quvvatlash'],
+                inStock: true,
+                colors: ['Oq']
+            },
+            {
+                id: 'valve-index',
+                name: 'Valve Index',
+                category: 'vr-headset',
+                brand: 'Valve',
+                price: 9990000,
+                originalPrice: null,
+                rating: 4.9,
+                reviews: 3421,
+                badge: 'bestseller',
+                image: '🥽',
+                description: 'PC VR o\'yinlari uchun eng yaxshi tanlov.',
+                features: ['144Hz refresh rate', 'Barmoq tracking', 'Keng FOV', 'Off-ear audio'],
+                specs: {
+                    'Displey': '1440 x 1600 piksel',
+                    'Refresh Rate': '80Hz, 90Hz, 120Hz, 144Hz',
+                    'FOV': '130°',
+                    'Audio': 'BMR off-ear speakers',
+                    'Tracking': 'SteamVR 2.0',
+                    'Kabel': '5m trident connector'
+                },
+                benefits: ['Eng yuqori refresh rate', 'Index Controllers', 'Eng keng ko\'rish maydoni'],
+                inStock: true,
+                colors: ['Qora']
+            },
+            {
+                id: 'rayneo-air-2',
+                name: 'RayNeo Air 2',
+                category: 'ar-glasses',
+                brand: 'RayNeo',
+                price: 3990000,
+                originalPrice: 4490000,
+                rating: 4.4,
+                reviews: 567,
+                badge: 'new',
+                image: '👓',
+                description: 'Kundalik foydalanish uchun AR ko\'zoynak.',
+                features: ['Micro-OLED', '201" virtual ekran', 'Elektrokrom linzalar', 'USB-C ulanish'],
+                specs: {
+                    'Displey': '1920 x 1080 Micro-OLED',
+                    'Virtual ekran': '201 inch @ 6m',
+                    'Og\'irligi': '76g',
+                    'Linzalar': 'Elektrokrom',
+                    'Ulanish': 'USB-C (DP Alt Mode)'
+                },
+                benefits: ['Kundalik ko\'zoynak dizayni', 'Katta virtual ekran', 'Yengil'],
+                inStock: true,
+                colors: ['Qora', 'Oq']
+            },
+            {
+                id: 'ps-vr2',
+                name: 'PlayStation VR2',
+                category: 'vr-headset',
+                brand: 'Sony',
+                price: 5490000,
+                originalPrice: null,
+                rating: 4.7,
+                reviews: 2156,
+                badge: 'trending',
+                image: '🥽',
+                description: 'PS5 uchun maxsus ishlab chiqilgan VR tizimi.',
+                features: ['4K HDR OLED', 'Eye tracking', 'Haptic feedback', 'Sense Controllers'],
+                specs: {
+                    'Displey': '2000 x 2040 OLED',
+                    'Refresh Rate': '90Hz, 120Hz',
+                    'HDR': 'Ha',
+                    'Eye Tracking': 'Ha',
+                    'Haptic': 'Kaskada va kontrollerlarda',
+                    'Audio': '3D Audio'
+                },
+                benefits: ['PS5 eksklyuziv o\'yinlar', 'OLED sifati', 'Sense Controllers'],
+                inStock: true,
+                colors: ['Oq/Qora']
+            },
+            {
+                id: 'meta-quest-pro',
+                name: 'Meta Quest Pro',
+                category: 'vr-headset',
+                brand: 'Meta',
+                price: 8990000,
+                originalPrice: 10990000,
+                rating: 4.5,
+                reviews: 892,
+                badge: 'trending',
+                image: '🥽',
+                description: 'Professional va enterprise foydalanish uchun.',
+                features: ['Yuz va ko\'z tracking', 'Mixed Reality', 'Rangli Passthrough', 'Self-tracking controllers'],
+                specs: {
+                    'Displey': '1800 x 1920 LCD',
+                    'Refresh Rate': '72Hz, 90Hz',
+                    'Tracking': 'Ko\'z, yuz, qo\'l',
+                    'Xotira': '256GB',
+                    'Batareya': '1-2 soat',
+                    'Og\'irligi': '722g'
+                },
+                benefits: ['Professional ilovalar', 'Yuz harakatlari', 'Enterprise features'],
+                inStock: true,
+                colors: ['Qora']
+            },
+            {
+                id: 'xreal-air-2-ultra',
+                name: 'XREAL Air 2 Ultra',
+                category: 'ar-glasses',
+                brand: 'XREAL',
+                price: 6990000,
+                originalPrice: null,
+                rating: 4.6,
+                reviews: 423,
+                badge: 'new',
+                image: '👓',
+                description: 'Spatial computing uchun rivojlangan AR ko\'zoynak.',
+                features: ['6DoF tracking', 'Dual camera', 'Spatial anchoring', 'Hand tracking'],
+                specs: {
+                    'Displey': 'Sony Micro-OLED',
+                    'FOV': '52°',
+                    'Refresh Rate': '120Hz',
+                    'Tracking': '6DoF + Hand tracking',
+                    'Og\'irligi': '80g',
+                    'Batareya': 'Tashqi qurilma orqali'
+                },
+                benefits: ['True AR tajribasi', '6DoF tracking', 'Professional sifat'],
+                inStock: true,
+                colors: ['Qora']
+            },
+            {
+                id: 'quest-3-elite-strap',
+                name: 'Quest 3 Elite Strap',
+                category: 'accessories',
+                brand: 'Meta',
+                price: 590000,
+                originalPrice: null,
+                rating: 4.8,
+                reviews: 1567,
+                badge: null,
+                image: '🔌',
+                description: 'Quest 3 uchun qulaylik va muvozanatni yaxshilaydi.',
+                features: ['Ergonomik dizayn', 'Fit wheel', 'Premium materiallar'],
+                specs: {
+                    'Material': 'Premium plastik',
+                    'Moslik': 'Meta Quest 3',
+                    'Og\'irligi': '180g'
+                },
+                benefits: ['Yaxshilangan qulaylik', 'Uzoq o\'yin sessiylari uchun', 'Tez sozlash'],
+                inStock: true,
+                colors: ['Oq']
+            },
+            {
+                id: 'index-controllers',
+                name: 'Valve Index Controllers',
+                category: 'controllers',
+                brand: 'Valve',
+                price: 2790000,
+                originalPrice: null,
+                rating: 4.9,
+                reviews: 2341,
+                badge: 'bestseller',
+                image: '🎮',
+                description: 'Barmoq harakatlarini taniy oladigan kontrollerlar.',
+                features: ['Barmoq tracking', '87 sensorlar', 'Force sensors', 'Touchpad'],
+                specs: {
+                    'Tracking': 'SteamVR 2.0',
+                    'Sensorlar': '87 ta',
+                    'Batareya': '7+ soat',
+                    'Moslik': 'SteamVR'
+                },
+                benefits: ['Tabiiy interfeys', 'Aniq tracking', 'Uzoq batareya'],
+                inStock: true,
+                colors: ['Qora']
+            },
+            {
+                id: 'bobovr-m2-plus',
+                name: 'BOBOVR M2 Plus',
+                category: 'accessories',
+                brand: 'BOBOVR',
+                price: 390000,
+                originalPrice: 490000,
+                rating: 4.7,
+                reviews: 3421,
+                badge: 'trending',
+                image: '🔌',
+                description: 'Quest 2/3 uchun batareyali Elite Strap.',
+                features: ['5200mAh batareya', 'Hot-swap', 'Ergonomik'],
+                specs: {
+                    'Batareya': '5200mAh',
+                    'Qo\'shimcha vaqt': '+3-4 soat',
+                    'Moslik': 'Quest 2, Quest 3'
+                },
+                benefits: ['Uzaytirilgan o\'yin vaqti', 'Hot-swap batareya', 'Arzon narx'],
+                inStock: true,
+                colors: ['Oq', 'Qora']
+            },
+            {
+                id: 'htc-vive-pro-2',
+                name: 'HTC VIVE Pro 2',
+                category: 'vr-headset',
+                brand: 'HTC',
+                price: 12990000,
+                originalPrice: null,
+                rating: 4.6,
+                reviews: 678,
+                badge: null,
+                image: '🥽',
+                description: 'Professional VR simulyatorlar uchun.',
+                features: ['5K displey', '120° FOV', 'Hi-Res Audio', 'Modular dizayn'],
+                specs: {
+                    'Displey': '2448 x 2448 LCD',
+                    'Refresh Rate': '120Hz',
+                    'FOV': '120°',
+                    'Audio': 'Hi-Res 3D spatial',
+                    'Tracking': 'SteamVR 2.0'
+                },
+                benefits: ['Eng yuqori piksel zichligi', 'Professional sifat', 'Wireless adapter'],
+                inStock: true,
+                colors: ['Ko\'k/Qora']
+            }
+        ];
+
+        // State
+        let cart = [];
+        let compareList = [];
+        let wishlist = [];
+        let currentCategory = 'all';
+        let currentSort = 'popular';
+        let searchQuery = '';
+
+        // Initialize SDK
+        const dataHandler = {
+            onDataChanged(data) {
+                cart = data.filter(item => item.type === 'cart');
+                wishlist = data.filter(item => item.type === 'wishlist');
+                compareList = data.filter(item => item.type === 'compare');
+                updateCartUI();
+                updateCounters();
+                trackUserActivity();
+            }
+        };
+
+        async function initApp() {
+            // Initialize Element SDK
+            if (window.elementSdk) {
+                window.elementSdk.init({
+                    defaultConfig,
+                    onConfigChange: async (config) => {
+                        document.getElementById('store-name').textContent = config.store_name || defaultConfig.store_name;
+                        document.getElementById('hero-title').innerHTML = `
+                            <span class="bg-gradient-to-r from-cyan-400 via-purple-400 to-pink-400 bg-clip-text text-transparent animate-gradient">${config.hero_title || defaultConfig.hero_title}</span>
+                            <br>
+                            <span class="text-white">Bugun Sizda!</span>
+                        `;
+                        document.getElementById('hero-subtitle').textContent = config.hero_subtitle || defaultConfig.hero_subtitle;
+                        
+                        document.body.style.setProperty('--bg-color', config.background_color || defaultConfig.background_color);
+                        document.body.style.setProperty('--primary', config.primary_color || defaultConfig.primary_color);
+                        document.body.style.setProperty('--secondary', config.secondary_color || defaultConfig.secondary_color);
+                    },
+                    mapToCapabilities: (config) => ({
+                        recolorables: [
+                            {
+                                get: () => config.background_color || defaultConfig.background_color,
+                                set: (v) => window.elementSdk.setConfig({ background_color: v })
+                            },
+                            {
+                                get: () => config.surface_color || defaultConfig.surface_color,
+                                set: (v) => window.elementSdk.setConfig({ surface_color: v })
+                            },
+                            {
+                                get: () => config.text_color || defaultConfig.text_color,
+                                set: (v) => window.elementSdk.setConfig({ text_color: v })
+                            },
+                            {
+                                get: () => config.primary_color || defaultConfig.primary_color,
+                                set: (v) => window.elementSdk.setConfig({ primary_color: v })
+                            },
+                            {
+                                get: () => config.secondary_color || defaultConfig.secondary_color,
+                                set: (v) => window.elementSdk.setConfig({ secondary_color: v })
+                            }
+                        ],
+                        borderables: [],
+                        fontEditable: undefined,
+                        fontSizeable: undefined
+                    }),
+                    mapToEditPanelValues: (config) => new Map([
+                        ['store_name', config.store_name || defaultConfig.store_name],
+                        ['hero_title', config.hero_title || defaultConfig.hero_title],
+                        ['hero_subtitle', config.hero_subtitle || defaultConfig.hero_subtitle],
+                        ['support_phone', config.support_phone || defaultConfig.support_phone],
+                        ['support_email', config.support_email || defaultConfig.support_email]
+                    ])
+                });
+            }
+
+            // Initialize Data SDK
+            if (window.dataSdk) {
+                const result = await window.dataSdk.init(dataHandler);
+                if (!result.isOk) {
+                    console.error('Data SDK initialization failed');
+                }
+            }
+
+            renderProducts();
+            setupEventListeners();
+        }
+
+        function setupEventListeners() {
+            document.getElementById('search-input').addEventListener('input', (e) => {
+                searchQuery = e.target.value.toLowerCase();
+                renderProducts();
+            });
+        }
+
+        function formatPrice(price) {
+            return new Intl.NumberFormat('uz-UZ').format(price) + ' so\'m';
+        }
+
+        function filterCategory(category) {
+            currentCategory = category;
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                if (btn.dataset.category === category) {
+                    btn.classList.add('bg-gradient-to-r', 'from-cyan-500', 'to-purple-600');
+                    btn.classList.remove('glass-card', 'border', 'border-cyan-500/30');
+                } else {
+                    btn.classList.remove('bg-gradient-to-r', 'from-cyan-500', 'to-purple-600');
+                    btn.classList.add('glass-card', 'border', 'border-cyan-500/30');
+                }
+            });
+            renderProducts();
+        }
+
+        function sortProducts() {
+            currentSort = document.getElementById('sort-select').value;
+            renderProducts();
+        }
+
+        function getFilteredProducts() {
+            let filtered = [...products];
+            
+            if (currentCategory !== 'all') {
+                filtered = filtered.filter(p => p.category === currentCategory);
+            }
+            
+            if (searchQuery) {
+                filtered = filtered.filter(p => 
+                    p.name.toLowerCase().includes(searchQuery) ||
+                    p.brand.toLowerCase().includes(searchQuery) ||
+                    p.description.toLowerCase().includes(searchQuery)
+                );
+            }
+            
+            switch (currentSort) {
+                case 'price-low':
+                    filtered.sort((a, b) => a.price - b.price);
+                    break;
+                case 'price-high':
+                    filtered.sort((a, b) => b.price - a.price);
+                    break;
+                case 'rating':
+                    filtered.sort((a, b) => b.rating - a.rating);
+                    break;
+                case 'newest':
+                    filtered.sort((a, b) => (b.badge === 'new' ? 1 : 0) - (a.badge === 'new' ? 1 : 0));
+                    break;
+                default:
+                    filtered.sort((a, b) => b.reviews - a.reviews);
+            }
+            
+            return filtered;
+        }
+
+        function renderProducts() {
+            const grid = document.getElementById('products-grid');
+            const filtered = getFilteredProducts();
+            
+            grid.innerHTML = filtered.map(product => `
+                <div class="product-card glass-card rounded-2xl overflow-hidden hover:border-cyan-400 transition-all duration-300 group cursor-pointer" onclick="showProductDetail('${product.id}')">
+                    ${product.badge ? `
+                        <div class="absolute top-3 left-3 z-10">
+                            <span class="px-3 py-1 rounded-full text-xs font-bold text-white ${
+                                product.badge === 'bestseller' ? 'badge-bestseller' :
+                                product.badge === 'trending' ? 'badge-trending' : 'badge-new'
+                            }">
+                                ${product.badge === 'bestseller' ? '⭐ Best Seller' :
+                                  product.badge === 'trending' ? '🔥 Trend' : '✨ Yangi'}
+                            </span>
+                        </div>
+                    ` : ''}
+                    
+                    <div class="relative p-6 bg-gradient-to-br from-slate-800/50 to-slate-900/50">
+                        <div class="product-image text-6xl text-center py-8 transition-transform duration-500">
+                            ${product.image}
+                        </div>
+                        <div class="absolute top-3 right-3 flex flex-col space-y-2">
+                            <button onclick="event.stopPropagation(); toggleWishlist('${product.id}')" 
+                                class="p-2 rounded-full glass-card hover:bg-pink-500/20 transition-colors ${wishlist.some(w => w.product_id === product.id) ? 'text-pink-500' : 'text-gray-400'}">
+                                <svg class="w-5 h-5" fill="${wishlist.some(w => w.product_id === product.id) ? 'currentColor' : 'none'}" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                                </svg>
+                            </button>
+                            <button onclick="event.stopPropagation(); toggleCompare('${product.id}')" 
+                                class="p-2 rounded-full glass-card hover:bg-cyan-500/20 transition-colors ${compareList.some(c => c.product_id === product.id) ? 'text-cyan-400' : 'text-gray-400'}">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="p-5 space-y-3">
+                        <div class="text-xs text-cyan-400 font-medium">${product.brand}</div>
+                        <h3 class="font-semibold text-lg group-hover:text-cyan-400 transition-colors">${product.name}</h3>
+                        
+                        <div class="flex items-center space-x-2">
+                            <div class="flex items-center">
+                                ${Array(5).fill().map((_, i) => `
+                                    <svg class="w-4 h-4 ${i < Math.floor(product.rating) ? 'rating-star' : 'text-gray-600'}" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                                    </svg>
+                                `).join('')}
+                            </div>
+                            <span class="text-sm text-gray-400">(${product.reviews})</span>
+                        </div>
+                        
+                        <p class="text-sm text-gray-400 line-clamp-2">${product.description}</p>
+                        
+                        <div class="flex items-center justify-between pt-2">
+                            <div>
+                                <div class="price-tag font-orbitron font-bold text-xl">${formatPrice(product.price)}</div>
+                                ${product.originalPrice ? `
+                                    <div class="text-sm text-gray-500 line-through">${formatPrice(product.originalPrice)}</div>
+                                ` : ''}
+                            </div>
+                            <button onclick="event.stopPropagation(); addToCart('${product.id}')" 
+                                class="p-3 bg-gradient-to-r from-cyan-500 to-purple-600 rounded-xl hover:shadow-lg hover:shadow-cyan-500/30 transition-all">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function showProductDetail(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+            
+            const modal = document.getElementById('product-modal');
+            const content = document.getElementById('modal-content');
+            
+            content.innerHTML = `
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="space-y-6">
+                        <div class="relative bg-gradient-to-br from-slate-800/50 to-slate-900/50 rounded-2xl p-8">
+                            <div class="text-9xl text-center animate-float">${product.image}</div>
+                            ${product.badge ? `
+                                <div class="absolute top-4 left-4">
+                                    <span class="px-4 py-2 rounded-full text-sm font-bold text-white ${
+                                        product.badge === 'bestseller' ? 'badge-bestseller' :
+                                        product.badge === 'trending' ? 'badge-trending' : 'badge-new'
+                                    }">
+                                        ${product.badge === 'bestseller' ? '⭐ Best Seller' :
+                                          product.badge === 'trending' ? '🔥 Trend' : '✨ Yangi'}
+                                    </span>
+                                </div>
+                            ` : ''}
+                        </div>
+                        
+                        ${product.colors ? `
+                            <div class="flex items-center space-x-3">
+                                <span class="text-sm text-gray-400">Ranglar:</span>
+                                ${product.colors.map(color => `
+                                    <button class="px-4 py-2 rounded-lg border border-cyan-500/30 text-sm hover:border-cyan-400 transition-colors">
+                                        ${color}
+                                    </button>
+                                `).join('')}
+                            </div>
+                        ` : ''}
+                    </div>
+                    
+                    <div class="space-y-6">
+                        <div>
+                            <span class="text-cyan-400 font-medium">${product.brand}</span>
+                            <h2 class="font-orbitron text-3xl font-bold mt-2">${product.name}</h2>
+                        </div>
+                        
+                        <div class="flex items-center space-x-4">
+                            <div class="flex items-center">
+                                ${Array(5).fill().map((_, i) => `
+                                    <svg class="w-5 h-5 ${i < Math.floor(product.rating) ? 'rating-star' : 'text-gray-600'}" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                                    </svg>
+                                `).join('')}
+                            </div>
+                            <span class="text-lg">${product.rating}</span>
+                            <span class="text-gray-400">(${product.reviews} sharh)</span>
+                        </div>
+                        
+                        <p class="text-gray-300 text-lg">${product.description}</p>
+                        
+                        <div class="flex items-end space-x-4">
+                            <div class="price-tag font-orbitron text-4xl font-bold">${formatPrice(product.price)}</div>
+                            ${product.originalPrice ? `
+                                <div class="text-xl text-gray-500 line-through">${formatPrice(product.originalPrice)}</div>
+                                <span class="discount-badge px-3 py-1 rounded-full text-sm font-bold text-white">
+                                    -${Math.round((1 - product.price / product.originalPrice) * 100)}%
+                                </span>
+                            ` : ''}
+                        </div>
+                        
+                        <div class="flex space-x-4">
+                            <button onclick="addToCart('${product.id}')" class="flex-1 py-4 bg-gradient-to-r from-cyan-500 to-purple-600 rounded-xl font-semibold text-lg hover:shadow-lg hover:shadow-cyan-500/30 transition-all flex items-center justify-center space-x-2">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+                                </svg>
+                                <span>Savatga qo'shish</span>
+                            </button>
+                            <button onclick="toggleWishlist('${product.id}')" class="p-4 border-2 border-pink-500 rounded-xl text-pink-500 hover:bg-pink-500/10 transition-all">
+                                <svg class="w-6 h-6" fill="${wishlist.some(w => w.product_id === product.id) ? 'currentColor' : 'none'}" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                                </svg>
+                            </button>
+                        </div>
+                        
+                        <!-- Tabs -->
+                        <div class="border-b border-cyan-500/20">
+                            <div class="flex space-x-6">
+                                <button onclick="showTab('features')" class="tab-btn py-3 px-4 text-cyan-400 border-b-2 border-cyan-400" data-tab="features">Xususiyatlar</button>
+                                <button onclick="showTab('specs')" class="tab-btn py-3 px-4 text-gray-400 hover:text-white" data-tab="specs">Texnik</button>
+                                <button onclick="showTab('benefits')" class="tab-btn py-3 px-4 text-gray-400 hover:text-white" data-tab="benefits">Afzalliklar</button>
+                            </div>
+                        </div>
+                        
+                        <div id="tab-features" class="tab-content">
+                            <ul class="space-y-3">
+                                ${product.features.map(f => `
+                                    <li class="flex items-center space-x-3">
+                                        <svg class="w-5 h-5 text-cyan-400" fill="currentColor" viewBox="0 0 24 24">
+                                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                                        </svg>
+                                        <span>${f}</span>
+                                    </li>
+                                `).join('')}
+                            </ul>
+                        </div>
+                        
+                        <div id="tab-specs" class="tab-content hidden">
+                            <div class="space-y-3">
+                                ${Object.entries(product.specs).map(([key, value]) => `
+                                    <div class="flex justify-between py-2 border-b border-slate-700">
+                                        <span class="text-gray-400">${key}</span>
+                                        <span class="font-medium">${value}</span>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                        
+                        <div id="tab-benefits" class="tab-content hidden">
+                            <ul class="space-y-3">
+                                ${product.benefits.map(b => `
+                                    <li class="flex items-center space-x-3">
+                                        <svg class="w-5 h-5 text-purple-400" fill="currentColor" viewBox="0 0 24 24">
+                                            <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+                                        </svg>
+                                        <span>${b}</span>
+                                    </li>
+                                `).join('')}
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function showTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.add('hidden');
+            });
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('text-cyan-400', 'border-b-2', 'border-cyan-400');
+                btn.classList.add('text-gray-400');
+            });
+            
+            document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+            document.querySelector(`[data-tab="${tabName}"]`).classList.remove('text-gray-400');
+            document.querySelector(`[data-tab="${tabName}"]`).classList.add('text-cyan-400', 'border-b-2', 'border-cyan-400');
+        }
+
+        function closeProductModal() {
+            document.getElementById('product-modal').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        async function addToCart(productId) {
+            if (!window.dataSdk) {
+                showToast('Savatga qo\'shildi! ✓');
+                return;
+            }
+            
+            if (cart.length >= 999) {
+                showToast('Savat to\'ldi!');
+                return;
+            }
+            
+            const existingItem = cart.find(item => item.product_id === productId);
+            
+            if (existingItem) {
+                const result = await window.dataSdk.update({
+                    ...existingItem,
+                    quantity: existingItem.quantity + 1
+                });
+                if (result.isOk) {
+                    showToast('Miqdor oshirildi! ✓');
+                }
+            } else {
+                const result = await window.dataSdk.create({
+                    id: `cart-${Date.now()}`,
+                    type: 'cart',
+                    product_id: productId,
+                    quantity: 1,
+                    added_at: new Date().toISOString()
+                });
+                if (result.isOk) {
+                    showToast('Savatga qo\'shildi! ✓');
+                }
+            }
+        }
+
+        async function removeFromCart(productId) {
+            const item = cart.find(c => c.product_id === productId);
+            if (item && window.dataSdk) {
+                const result = await window.dataSdk.delete(item);
+                if (result.isOk) {
+                    showToast('Savatdan olib tashlandi');
+                }
+            }
+        }
+
+        async function updateCartQuantity(productId, change) {
+            const item = cart.find(c => c.product_id === productId);
+            if (!item || !window.dataSdk) return;
+            
+            const newQuantity = item.quantity + change;
+            
+            if (newQuantity <= 0) {
+                await window.dataSdk.delete(item);
+            } else {
+                await window.dataSdk.update({
+                    ...item,
+                    quantity: newQuantity
+                });
+            }
+        }
+
+        async function toggleWishlist(productId) {
+            if (!window.dataSdk) {
+                showToast('Sevimlilarga qo\'shildi! ♥');
+                return;
+            }
+            
+            const existing = wishlist.find(w => w.product_id === productId);
+            
+            if (existing) {
+                const result = await window.dataSdk.delete(existing);
+                if (result.isOk) {
+                    showToast('Sevimlilardan olib tashlandi');
+                    renderProducts();
+                }
+            } else {
+                if (wishlist.length >= 999) {
+                    showToast('Sevimlilar ro\'yxati to\'ldi!');
+                    return;
+                }
+                const result = await window.dataSdk.create({
+                    id: `wish-${Date.now()}`,
+                    type: 'wishlist',
+                    product_id: productId,
+                    quantity: 1,
+                    added_at: new Date().toISOString()
+                });
+                if (result.isOk) {
+                    showToast('Sevimlilarga qo\'shildi! ♥');
+                    renderProducts();
+                }
+            }
+        }
+
+        async function toggleCompare(productId) {
+            if (!window.dataSdk) {
+                showToast('Solishtirishga qo\'shildi');
+                return;
+            }
+            
+            const existing = compareList.find(c => c.product_id === productId);
+            
+            if (existing) {
+                const result = await window.dataSdk.delete(existing);
+                if (result.isOk) {
+                    showToast('Solishtirishdan olib tashlandi');
+                    renderProducts();
+                }
+            } else {
+                if (compareList.length >= 4) {
+                    showToast('Maksimum 4 ta mahsulot solishtiriladi');
+                    return;
+                }
+                const result = await window.dataSdk.create({
+                    id: `comp-${Date.now()}`,
+                    type: 'compare',
+                    product_id: productId,
+                    quantity: 1,
+                    added_at: new Date().toISOString()
+                });
+                if (result.isOk) {
+                    showToast('Solishtirishga qo\'shildi');
+                    renderProducts();
+                }
+            }
+        }
+
+        function updateCartUI() {
+            const cartItems = document.getElementById('cart-items');
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = `
+                    <div class="text-center py-12 text-gray-400">
+                        <svg class="w-16 h-16 mx-auto mb-4 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+                        </svg>
+                        <p>Savat bo'sh</p>
+                    </div>
+                `;
+                document.getElementById('cart-total').textContent = '0 so\'m';
+                return;
+            }
+            
+            let total = 0;
+            
+            cartItems.innerHTML = cart.map(item => {
+                const product = products.find(p => p.id === item.product_id);
+                if (!product) return '';
+                total += product.price * item.quantity;
+                
+                return `
+                    <div class="glass-card rounded-xl p-4 space-y-3">
+                        <div class="flex items-start space-x-3">
+                            <div class="text-3xl">${product.image}</div>
+                            <div class="flex-1">
+                                <h4 class="font-semibold">${product.name}</h4>
+                                <p class="text-sm text-gray-400">${product.brand}</p>
+                            </div>
+                            <button onclick="removeFromCart('${product.id}')" class="p-1 text-gray-400 hover:text-red-400">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-2">
+                                <button onclick="updateCartQuantity('${product.id}', -1)" class="w-8 h-8 rounded-lg border border-cyan-500/30 flex items-center justify-center hover:border-cyan-400">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 12H4"/>
+                                    </svg>
+                                </button>
+                                <span class="w-8 text-center font-medium">${item.quantity}</span>
+                                <button onclick="updateCartQuantity('${product.id}', 1)" class="w-8 h-8 rounded-lg border border-cyan-500/30 flex items-center justify-center hover:border-cyan-400">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                                    </svg>
+                                </button>
+                            </div>
+                            <div class="price-tag font-orbitron font-bold">${formatPrice(product.price * item.quantity)}</div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            
+            document.getElementById('cart-total').textContent = formatPrice(total);
+        }
+
+        function updateCounters() {
+            document.getElementById('cart-count').textContent = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('wishlist-count').textContent = wishlist.length;
+            document.getElementById('compare-count').textContent = compareList.length;
+        }
+
+        function showCart() {
+            document.getElementById('cart-sidebar').classList.remove('translate-x-full');
+        }
+
+        function closeCart() {
+            document.getElementById('cart-sidebar').classList.add('translate-x-full');
+        }
+
+        function showCompare() {
+            const modal = document.getElementById('compare-modal');
+            const content = document.getElementById('compare-content');
+            
+            if (compareList.length === 0) {
+                content.innerHTML = `
+                    <div class="text-center py-12 text-gray-400">
+                        <p>Solishtirilgan mahsulotlar yo'q</p>
+                        <p class="text-sm mt-2">Mahsulotlarni solishtirishga qo'shing</p>
+                    </div>
+                `;
+            } else {
+                const compareProducts = compareList.map(c => products.find(p => p.id === c.product_id)).filter(Boolean);
+                
+                const allSpecs = [...new Set(compareProducts.flatMap(p => Object.keys(p.specs)))];
+                
+                content.innerHTML = `
+                    <div class="grid grid-cols-${compareProducts.length + 1} gap-4 min-w-max">
+                        <div></div>
+                        ${compareProducts.map(p => `
+                            <div class="text-center p-4">
+                                <div class="text-5xl mb-4">${p.image}</div>
+                                <h4 class="font-semibold">${p.name}</h4>
+                                <p class="text-cyan-400 text-sm">${p.brand}</p>
+                                <div class="price-tag font-orbitron font-bold mt-2">${formatPrice(p.price)}</div>
+                            </div>
+                        `).join('')}
+                        
+                        <div class="font-semibold p-3 bg-slate-800 rounded-l-lg">Reyting</div>
+                        ${compareProducts.map(p => `
+                            <div class="p-3 bg-slate-800/50 flex items-center justify-center">
+                                <span class="rating-star mr-1">★</span> ${p.rating}
+                            </div>
+                        `).join('')}
+                        
+                        ${allSpecs.map((spec, i) => `
+                            <div class="font-semibold p-3 ${i % 2 === 0 ? 'bg-slate-800' : 'bg-slate-800/50'} rounded-l-lg">${spec}</div>
+                            ${compareProducts.map(p => `
+                                <div class="p-3 ${i % 2 === 0 ? 'bg-slate-800/50' : 'bg-slate-900/50'} text-center">
+                                    ${p.specs[spec] || '-'}
+                                </div>
+                            `).join('')}
+                        `).join('')}
+                        
+                        <div></div>
+                        ${compareProducts.map(p => `
+                            <div class="p-4">
+                                <button onclick="addToCart('${p.id}'); closeCompare();" 
+                                    class="w-full py-3 bg-gradient-to-r from-cyan-500 to-purple-600 rounded-lg font-semibold hover:shadow-lg hover:shadow-cyan-500/30 transition-all">
+                                    Savatga
+                                </button>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            }
+            
+            modal.classList.remove('hidden');
+        }
+
+        function closeCompare() {
+            document.getElementById('compare-modal').classList.add('hidden');
+        }
+
+        function showWishlist() {
+            showToast('Sevimlilar ro\'yxati: ' + wishlist.length + ' ta');
+        }
+
+        function checkout() {
+            if (cart.length === 0) {
+                showToast('Savat bo\'sh');
+                return;
+            }
+            showToast('Buyurtma qabul qilindi! ✓');
+        }
+
+        function scrollToProducts() {
+            document.getElementById('products-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function showARDemo() {
+            showToast('AR Demo tez orada! 🥽');
+        }
+
+        // Chatbot functions
+        function toggleChat() {
+            const chatWindow = document.getElementById('chat-window');
+            chatWindow.classList.toggle('hidden');
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('chat-input');
+            const message = input.value.trim();
+            if (!message) return;
+            
+            const messagesContainer = document.getElementById('chat-messages');
+            
+            messagesContainer.innerHTML += `
+                <div class="flex justify-end">
+                    <div class="message-user rounded-2xl rounded-br-none px-4 py-3 max-w-[80%] text-slate-900">
+                        <p class="text-sm">${message}</p>
+                    </div>
+                </div>
+            `;
+            
+            input.value = '';
+            
+            setTimeout(() => {
+                const response = getBotResponse(message);
+                messagesContainer.innerHTML += `
+                    <div class="flex justify-start">
+                        <div class="message-bot rounded-2xl rounded-bl-none px-4 py-3 max-w-[80%]">
+                            <p class="text-sm">${response}</p>
+                        </div>
+                    </div>
+                `;
+                messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            }, 800);
+            
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+
+        function quickMessage(message) {
+            document.getElementById('chat-input').value = message;
+            sendMessage();
+        }
+
+        function getBotResponse(message) {
+            const msg = message.toLowerCase();
+            
+            if (msg.includes('vr') && (msg.includes('tavsiya') || msg.includes('recommend'))) {
+                return 'Sizga Meta Quest 3 ni tavsiya qilaman! 🥽 Bu eng so\'nggi avlod VR kaskasi bo\'lib, ajoyib Mixed Reality tajribasini taqdim etadi. Narxi ham juda qulay - 4,990,000 so\'m. Batafsil ma\'lumot uchun mahsulotning sahifasiga o\'ting.';
+            }
+            if (msg.includes('ar') && (msg.includes('tavsiya') || msg.includes('ko\'zoynak'))) {
+                return 'AR ko\'zoynaklar orasida Apple Vision Pro eng yaxshisi! 👓 Lekin budget-friendly variant sifatida RayNeo Air 2 ni ham ko\'rib chiqing - 3,990,000 so\'m. Qaysi birining haqida batafsil bilmoqchisiz?';
+            }
+            if (msg.includes('yetkazib berish') || msg.includes('delivery')) {
+                return '🚚 Yetkazib berish butun O\'zbekiston bo\'ylab 1-3 kun ichida amalga oshiriladi. Toshkent shahrida esa 24 soat ichida yetkazib beramiz! Bepul yetkazib berish 5,000,000 so\'mdan yuqori buyurtmalarga.';
+            }
+            if (msg.includes('kafolat') || msg.includes('warranty')) {
+                return '✅ Barcha mahsulotlarimizga 2 yillik rasmiy kafolat beriladi. Agar biror muammo bo\'lsa, biz bilan bog\'laning! Qaytarish muddati 14 kundan iborat.';
+            }
+            if (msg.includes('narx') || msg.includes('chegirma') || msg.includes('aksiya')) {
+                return '💰 Hozirda bir qancha mahsulotlarda chegirmalar mavjud! Meta Quest 3 va PICO 4 da 10-15% chegirma. Solishtirish uchun "Solishtirish" tugmasini bosing!';
+            }
+            if (msg.includes('kontroller') || msg.includes('controller')) {
+                return 'Kontroller tanlashda Valve Index Controllers eng yaxshi! 🎮 6 DoF tracking va barmoq harakatlari bilan jihozlangan. Narxi 2,790,000 so\'m.';
+            }
+            if (msg.includes('salom') || msg.includes('hello') || msg.includes('hi')) {
+                return 'Salom! 👋 Men VR/AR yordamchingizman. Sizga eng yaxshi gadjetni topishda yordam beraman. Qanday mahsulot qidiryapsiz?';
+            }
+            if (msg.includes('ko\'p') || msg.includes('mashh') || msg.includes('popular')) {
+                return 'Eng mashhur mahsulotlar: Meta Quest 3, Valve Index va Apple Vision Pro! 🌟 Ularning haqida batafsil bilmoqchimiz?';
+            }
+            
+            return 'Rahmat savolingiz uchun! 🙏 Men VR va AR gadjetlari bo\'yicha yordam bera olaman. Aniqroq ma\'lumot uchun qo\'llab-quvvatlash xizmati bilan bog\'laning.';
+        }
+        
+        // Analytics functions
+        function trackUserActivity() {
+            userPreferences.totalVisits++;
+            userPreferences.lastVisit = new Date().toISOString();
+            if (currentCategory !== 'all' && !userPreferences.viewedCategories.includes(currentCategory)) {
+                userPreferences.viewedCategories.push(currentCategory);
+            }
+        }
+        
+        function getPersonalizedRecommendations() {
+            if (userPreferences.viewedProducts.length === 0) {
+                return products.sort((a, b) => b.reviews - a.reviews).slice(0, 6);
+            }
+            
+            const favoriteCategory = userPreferences.viewedCategories[userPreferences.viewedCategories.length - 1] || 'all';
+            const recommendations = products.filter(p => {
+                if (favoriteCategory !== 'all' && p.category !== favoriteCategory) return false;
+                if (wishlist.some(w => w.product_id === p.id)) return false;
+                return true;
+            }).sort((a, b) => b.rating - a.rating).slice(0, 6);
+            
+            return recommendations.length > 0 ? recommendations : products.slice(0, 6);
+        }
+        
+        function showAnalytics() {
+            const modal = document.getElementById('analytics-modal');
+            const content = document.getElementById('analytics-content');
+            
+            const viewedCount = userPreferences.viewedProducts.length;
+            const avgSpending = userPreferences.totalSpent > 0 ? userPreferences.totalSpent / Math.max(1, cart.length || 1) : 0;
+            const cartValue = cart.reduce((sum, item) => {
+                const product = products.find(p => p.id === item.product_id);
+                return sum + (product ? product.price * item.quantity : 0);
+            }, 0);
+            
+            content.innerHTML = `
+                <div class="glass-card rounded-2xl p-6">
+                    <div class="text-center">
+                        <div class="text-4xl font-orbitron font-bold text-cyan-400 mb-2">${userPreferences.totalVisits}</div>
+                        <p class="text-gray-400">Sayfa ko'rinishlari</p>
+                    </div>
+                </div>
+                
+                <div class="glass-card rounded-2xl p-6">
+                    <div class="text-center">
+                        <div class="text-4xl font-orbitron font-bold text-purple-400 mb-2">${viewedCount}</div>
+                        <p class="text-gray-400">Ko'rilgan mahsulotlar</p>
+                    </div>
+                </div>
+                
+                <div class="glass-card rounded-2xl p-6">
+                    <div class="text-center">
+                        <div class="text-4xl font-orbitron font-bold text-pink-400 mb-2">${wishlist.length}</div>
+                        <p class="text-gray-400">Sevimlilarda</p>
+                    </div>
+                </div>
+                
+                <div class="glass-card rounded-2xl p-6">
+                    <div class="text-center">
+                        <div class="price-tag text-4xl font-orbitron font-bold mb-2">${formatPrice(cartValue)}</div>
+                        <p class="text-gray-400">Savat qiymati</p>
+                    </div>
+                </div>
+                
+                <div class="glass-card rounded-2xl p-6 md:col-span-2">
+                    <h4 class="font-semibold text-lg mb-4">Kuzatilayotgan Kategoriyalar</h4>
+                    <div class="flex flex-wrap gap-2">
+                        ${userPreferences.viewedCategories.length > 0 
+                            ? userPreferences.viewedCategories.map(cat => `
+                                <span class="px-3 py-1 rounded-full bg-gradient-to-r from-cyan-500/20 to-purple-500/20 border border-cyan-500/30 text-sm">
+                                    ${cat === 'vr-headset' ? '🥽 VR Kaskadlar' :
+                                      cat === 'ar-glasses' ? '👓 AR Ko\'zoynaklar' :
+                                      cat === 'controllers' ? '🎮 Kontrollerlar' : '🔌 Aksessuarlar'}
+                                </span>
+                            `).join('')
+                            : '<span class="text-gray-500">Hali kategoriya ko\'rilmagan</span>'}
+                    </div>
+                </div>
+                
+                <div class="glass-card rounded-2xl p-6 md:col-span-2">
+                    <button onclick="showPersonalizedRecommendations()" class="w-full py-3 bg-gradient-to-r from-cyan-500 to-purple-600 rounded-xl font-semibold hover:shadow-lg hover:shadow-cyan-500/30 transition-all">
+                        🎯 Sizga Tavsiya Etilgan Mahsulotlarni Ko'rish
+                    </button>
+                </div>
+            `;
+            
+            modal.classList.remove('hidden');
+        }
+        
+        function closeAnalytics() {
+            document.getElementById('analytics-modal').classList.add('hidden');
+        }
+        
+        function showPersonalizedRecommendations() {
+            const modal = document.getElementById('recommendations-modal');
+            const content = document.getElementById('recommendations-content');
+            const recommendations = getPersonalizedRecommendations();
+            
+            content.innerHTML = recommendations.map(product => `
+                <div class="product-card glass-card rounded-2xl overflow-hidden hover:border-cyan-400 transition-all duration-300 group cursor-pointer" onclick="showProductDetail('${product.id}')">
+                    ${product.badge ? `
+                        <div class="absolute top-3 left-3 z-10">
+                            <span class="px-3 py-1 rounded-full text-xs font-bold text-white ${
+                                product.badge === 'bestseller' ? 'badge-bestseller' :
+                                product.badge === 'trending' ? 'badge-trending' : 'badge-new'
+                            }">
+                                ${product.badge === 'bestseller' ? '⭐ Best Seller' :
+                                  product.badge === 'trending' ? '🔥 Trend' : '✨ Yangi'}
+                            </span>
+                        </div>
+                    ` : ''}
+                    
+                    <div class="relative p-6 bg-gradient-to-br from-slate-800/50 to-slate-900/50">
+                        <div class="product-image text-6xl text-center py-8 transition-transform duration-500">
+                            ${product.image}
+                        </div>
+                    </div>
+                    
+                    <div class="p-5 space-y-3">
+                        <h3 class="font-semibold text-lg group-hover:text-cyan-400 transition-colors">${product.name}</h3>
+                        <div class="flex items-center space-x-2">
+                            <div class="flex items-center">
+                                ${Array(5).fill().map((_, i) => `
+                                    <svg class="w-4 h-4 ${i < Math.floor(product.rating) ? 'rating-star' : 'text-gray-600'}" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                                    </svg>
+                                `).join('')}
+                            </div>
+                            <span class="text-sm text-gray-400">(${product.reviews})</span>
+                        </div>
+                        <div class="flex items-center justify-between pt-2">
+                            <div class="price-tag font-orbitron font-bold text-lg">${formatPrice(product.price)}</div>
+                            <button onclick="event.stopPropagation(); addToCart('${product.id}')" 
+                                class="p-3 bg-gradient-to-r from-cyan-500 to-purple-600 rounded-xl hover:shadow-lg hover:shadow-cyan-500/30 transition-all">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            
+            modal.classList.remove('hidden');
+        }
+        
+        function closeRecommendations() {
+            document.getElementById('recommendations-modal').classList.add('hidden');
+        }
+        
+        function toggleAnalytics() {
+            showAnalytics();
+        }
+
+        // Toast notification
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = message;
+            toast.classList.remove('hidden');
+            
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3000);
+        }
+
+        // Initialize
+        initApp();
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9da3591033749f18',t:'MTc3MzE1NjQ5My4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
